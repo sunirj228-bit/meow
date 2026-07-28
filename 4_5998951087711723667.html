@@ -1,0 +1,812 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+
+<head>
+
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>خورشید و ماه</title>
+
+<style>
+
+*{
+box-sizing:border-box;
+}
+
+body{
+margin:0;
+height:100vh;
+overflow:hidden;
+font-family:tahoma;
+color:white;
+}
+
+
+.sky{
+
+position:relative;
+width:100%;
+height:100vh;
+
+background:
+linear-gradient(#101936,#050713);
+
+transition:4s;
+
+}
+
+
+/* ستاره */
+
+.star{
+
+position:absolute;
+
+width:6px;
+height:6px;
+
+background:white;
+
+border-radius:50%;
+
+box-shadow:
+0 0 15px white;
+
+cursor:pointer;
+
+animation:twinkle 2s infinite;
+
+}
+
+
+@keyframes twinkle{
+
+50%{
+opacity:.3;
+}
+
+}
+
+
+
+/* پیام */
+
+.word{
+
+position:absolute;
+
+font-size:20px;
+
+color:#fff1c7;
+
+text-shadow:
+0 0 15px white;
+
+animation:
+float 2.5s forwards;
+
+z-index:30;
+
+}
+
+
+
+@keyframes float{
+
+0%{
+
+opacity:0;
+
+transform:
+translateY(0)
+scale(.7);
+
+}
+
+
+30%{
+
+opacity:1;
+
+}
+
+
+100%{
+
+opacity:0;
+
+transform:
+translateY(-80px)
+scale(1.2);
+
+}
+
+}
+
+
+
+
+/* متن شروع */
+
+.intro{
+
+position:absolute;
+
+top:15%;
+
+width:100%;
+
+text-align:center;
+
+font-size:25px;
+
+line-height:2.3;
+
+z-index:50;
+
+transition:1s;
+
+}
+
+
+
+button{
+
+padding:13px 50px;
+
+border:0;
+
+border-radius:40px;
+
+margin-top:25px;
+
+background:#fff1c7;
+
+font-size:18px;
+
+cursor:pointer;
+
+}
+
+
+
+/* خورشید */
+
+
+.sun{
+
+position:absolute;
+
+left:10%;
+
+bottom:25%;
+
+width:150px;
+
+height:150px;
+
+filter:
+drop-shadow(0 0 40px #ffc45c);
+
+transition:5s;
+
+}
+
+
+
+.sun svg{
+
+width:100%;
+height:100%;
+
+}
+
+
+
+.sun circle{
+
+fill:#ffc45c;
+
+}
+
+
+
+
+/* ماه */
+
+
+.moon{
+
+position:absolute;
+
+right:15%;
+
+top:20%;
+
+width:130px;
+
+height:130px;
+
+filter:
+drop-shadow(0 0 35px #fff1c7);
+
+transition:5s;
+
+}
+
+
+.moon svg{
+
+width:100%;
+height:100%;
+
+}
+
+
+
+.moon circle{
+
+fill:#fff1c7;
+
+}
+
+
+
+/* ابر */
+
+.cloud{
+
+position:absolute;
+
+left:40%;
+
+top:45%;
+
+width:220px;
+
+height:80px;
+
+opacity:.45;
+
+transition:4s;
+
+}
+
+
+
+.cloud div{
+
+position:absolute;
+
+background:white;
+
+border-radius:50%;
+
+}
+
+
+.a{
+
+width:90px;
+height:90px;
+
+left:20px;
+
+top:-30px;
+
+}
+
+
+.b{
+
+width:120px;
+
+height:120px;
+
+left:70px;
+
+top:-55px;
+
+}
+
+
+.c{
+
+width:80px;
+
+height:80px;
+
+right:20px;
+
+top:-20px;
+
+}
+
+
+.base{
+
+width:220px;
+
+height:55px;
+
+top:20px;
+
+border-radius:40px!important;
+
+}
+
+
+
+/* پایان */
+
+
+.final{
+
+position:absolute;
+
+left:0;
+
+right:0;
+
+bottom:12%;
+
+text-align:center;
+
+font-size:25px;
+
+line-height:2.5;
+
+opacity:0;
+
+transition:3s;
+
+}
+
+
+
+.name{
+
+font-size:45px;
+
+color:#fff1c7;
+
+}
+
+
+</style>
+
+</head>
+
+
+<body>
+
+
+<div class="sky" id="sky">
+
+
+<div class="intro" id="intro">
+
+یک ابر کوچک بین خورشید و ماه افتاده بود...
+
+<br>
+
+اما بعضی آسمان‌ها
+
+<br>
+
+برای جدا شدن ساخته نشده‌اند.
+
+<br>
+
+<button id="startBtn">
+
+شروع
+
+</button>
+
+</div>
+
+<!-- خورشید -->
+
+<div class="sun" id="sun">
+
+<svg viewBox="0 0 100 100">
+
+
+<g 
+stroke="#ffc45c"
+stroke-width="2.5"
+stroke-linecap="round">
+
+
+<line x1="50" y1="5" x2="50" y2="18"/>
+<line x1="50" y1="82" x2="50" y2="95"/>
+
+<line x1="5" y1="50" x2="18" y2="50"/>
+<line x1="82" y1="50" x2="95" y2="50"/>
+
+
+<line x1="15" y1="15" x2="25" y2="25"/>
+<line x1="75" y1="75" x2="85" y2="85"/>
+
+
+<line x1="85" y1="15" x2="75" y2="25"/>
+<line x1="25" y1="75" x2="15" y2="85"/>
+
+
+</g>
+
+
+<circle cx="50" cy="50" r="28"/>
+
+
+</svg>
+
+</div>
+
+
+
+
+<!-- ماه -->
+
+<div class="moon" id="moon">
+
+
+<svg viewBox="0 0 100 100">
+
+
+<defs>
+
+<mask id="moonMask">
+
+<rect 
+width="100"
+height="100"
+fill="white"/>
+
+
+<circle
+cx="65"
+cy="35"
+r="35"
+fill="black"/>
+
+
+</mask>
+
+
+</defs>
+
+
+
+<circle
+
+cx="45"
+cy="50"
+r="35"
+
+mask="url(#moonMask)"
+
+>
+
+
+</circle>
+
+
+</svg>
+
+
+</div>
+
+
+
+
+
+<!-- ابر -->
+
+<div class="cloud" id="cloud">
+
+<div class="a"></div>
+
+<div class="b"></div>
+
+<div class="c"></div>
+
+<div class="base"></div>
+
+
+</div>
+
+
+
+</div>
+
+
+
+<script>
+const sky = document.getElementById("sky");
+const cloud = document.getElementById("cloud");
+const moon = document.getElementById("moon");
+const sun = document.getElementById("sun");
+const startBtn = document.getElementById("startBtn");
+
+
+
+let stars = [];
+
+
+
+const messages = [
+
+"تو قوی‌ای ✨",
+"بهت افتخار می‌کنم",
+"هنوز می‌درخشی",
+"تو ارزشمندی",
+"لبخندت قشنگه",
+"من بهت باور دارم",
+"کم نیار",
+"تو بی‌نظیری",
+"حضورت مهمه",
+"قلبت زیباست",
+"هیچ ابری همیشگی نیست",
+"تو میتونی",
+"آسمان هنوز برای توست"
+
+];
+
+
+
+
+// ساخت ستاره‌ها
+
+for(let i=0;i<18;i++){
+
+
+let star=document.createElement("div");
+
+
+star.className="star";
+
+
+star.style.left =
+(Math.random()*90)+"%";
+
+
+star.style.top =
+(Math.random()*75)+"%";
+
+
+
+sky.appendChild(star);
+
+
+stars.push(star);
+
+
+
+}
+
+
+
+
+// شروع
+
+startBtn.onclick=function(){
+
+
+startBtn.disabled=true;
+
+
+const intro =
+document.getElementById("intro");
+
+
+
+intro.style.opacity="0";
+
+
+
+setTimeout(()=>{
+
+intro.remove();
+
+},1000);
+
+
+
+
+stars.forEach(star=>{
+
+
+star.onclick=function(){
+
+
+showMessage(star);
+
+
+
+star.remove();
+
+
+
+stars =
+stars.filter(
+s=>s!==star
+);
+
+
+
+cloud.style.opacity =
+(stars.length/18)*0.45;
+
+
+
+if(stars.length===0){
+
+finish();
+
+}
+
+
+};
+
+
+
+});
+
+
+};
+
+
+
+
+
+
+// نمایش پیام
+
+function showMessage(star){
+
+
+
+let word=document.createElement("div");
+
+
+word.className="word";
+
+
+word.innerText =
+messages[
+Math.floor(
+Math.random()*messages.length
+)
+];
+
+
+
+word.style.left =
+star.style.left;
+
+
+word.style.top =
+star.style.top;
+
+
+
+sky.appendChild(word);
+
+
+
+setTimeout(()=>{
+
+word.remove();
+
+},2500);
+
+
+
+}
+
+
+
+
+
+
+// پایان
+
+function finish(){
+
+
+
+cloud.style.opacity=0;
+
+
+
+// ماه به سمت خورشید حرکت می‌کند
+
+moon.style.right="auto";
+
+moon.style.left="42%";
+
+moon.style.top="55%";
+
+
+moon.style.transform=
+"scale(.75)";
+
+
+
+sun.style.left="45%";
+
+sun.style.bottom="25%";
+
+
+
+setTimeout(()=>{
+
+
+
+sky.style.background =
+"linear-gradient(#f2b56b,#162044)";
+
+
+
+let final =
+document.createElement("div");
+
+
+final.className="final";
+
+
+final.innerHTML=
+
+`
+
+<div>
+
+بعضی فاصله‌ها پایان نیستند...
+
+<br>
+
+فقط یک ابر کوچک میان دو آسمان‌اند.
+
+<br><br>
+
+خورشید و ماه هنوز
+
+<br>
+
+یک آسمان دارند.
+
+<br><br>
+
+<span class="name">
+
+مهتاب 🤍
+
+</span>
+
+</div>
+
+`;
+
+
+
+sky.appendChild(final);
+
+
+
+setTimeout(()=>{
+
+final.style.opacity=1;
+
+},500);
+
+
+
+},2500);
+
+
+
+}
+</script></html>
